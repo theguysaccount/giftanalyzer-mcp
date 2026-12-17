@@ -1,5 +1,7 @@
 # GiftAnalyzer MCP Server (Paid AI Gift Finder + HTTP x402)
 
+[![Listed on MCPMails Open Directory](https://mcpmails.com/directory/badge/giftanalyzer.svg)](https://mcpmails.com/directory/giftanalyzer)
+
 Remote **Streamable HTTP MCP** and **HTTP x402 (Base Mainnet USDC)** server for [GiftAnalyzer.com](https://giftanalyzer.com/) (*Santa as a Service*).
 
 Give **Claude Code, Claude Desktop, OpenAI Codex, Cursor, Windsurf, Cline, Antigravity**, or any autonomous AI agent live social-profile gift research and real multi-shop gift curation across **eBay, Etsy, Open Library, and Amazon** — filtered by strict budget, currency, exclusions, and 2026 shipping deadlines.
