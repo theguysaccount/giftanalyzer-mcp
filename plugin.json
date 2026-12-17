@@ -1,0 +1,26 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "giftanalyzer",
+  "version": "1.0.0",
+  "description": "Paid AI gift finder MCP & HTTP x402 server: analyzes public social profiles (Instagram, Pinterest, LinkedIn, X, TikTok, bios) and curates real shoppable gifts from eBay, Etsy, Amazon, and Open Library within your budget and delivery deadline.",
+  "author": {
+    "name": "GiftAnalyzer",
+    "email": "hello@giftanalyzer.com",
+    "url": "https://giftanalyzer.com"
+  },
+  "homepage": "https://giftanalyzer.com/mcp-server",
+  "repository": "https://github.com/theguysaccount/giftanalyzer-mcp",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "remote-mcp",
+    "x402",
+    "gift-finder",
+    "ai-shopping",
+    "christmas",
+    "stripe",
+    "usdc",
+    "agent-skills"
+  ]
+}

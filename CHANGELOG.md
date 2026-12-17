@@ -1,0 +1,8 @@
+# Changelog
+
+## v1.0.0 — 2026-12-17
+- Launched remote Streamable HTTP MCP server at `https://giftanalyzer.com/mcp` (MCP `2025-06-18` / `2025-03-26`) with 8 tools, 2 resources, and 2 prompts.
+- Added paid AI gift intelligence tools gated by dual payment rails:
+  - Stripe Checkout passes: Holiday Pass ($9 / 50 calls / 30 days), Pro Agent Key ($29/mo / 300 calls), Concierge Gift Dossier ($49 / 150 calls / 90 days).
+  - HTTP x402 Base Mainnet USDC (`eip155:8453`) per-call autonomous settlement: `POST /api/x402/analyze` ($0.25), `/api/x402/curate` ($0.50), `/api/x402/notes` ($0.15).
+- Published machine-readable discovery endpoints: `/server.json`, `/.well-known/mcp.json`, `/.well-known/mcp/server-card.json`, `/.well-known/x402.json`, `/openapi.json`, and `/llms.txt`.

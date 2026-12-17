@@ -1,0 +1,20 @@
+{
+  "name": "giftanalyzer",
+  "displayName": "GiftAnalyzer",
+  "version": "1.0.0",
+  "description": "Paid AI gift finder MCP & HTTP x402 server: analyzes public social profiles and curates real shoppable gifts from eBay, Etsy, Amazon, and Open Library via Stripe passes ($9+) or Base Mainnet USDC ($0.15-$0.50/call).",
+  "author": {
+    "name": "GiftAnalyzer",
+    "email": "hello@giftanalyzer.com"
+  },
+  "publisher": "theguysaccount",
+  "homepage": "https://giftanalyzer.com/mcp-server",
+  "repository": "https://github.com/theguysaccount/giftanalyzer-mcp",
+  "license": "MIT",
+  "logo": "assets/icon.png",
+  "category": "productivity",
+  "keywords": ["mcp", "x402", "gift-finder", "shopping", "stripe", "usdc", "agent-skills"],
+  "tags": ["gift-finder", "shopping", "x402", "stripe", "mcp"],
+  "skills": "./skills/",
+  "mcpServers": "./mcp.json"
+}

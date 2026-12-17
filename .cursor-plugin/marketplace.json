@@ -1,0 +1,15 @@
+{
+  "name": "giftanalyzer-marketplace",
+  "owner": {
+    "name": "GiftAnalyzer",
+    "email": "hello@giftanalyzer.com"
+  },
+  "plugins": [
+    {
+      "name": "giftanalyzer",
+      "source": "./",
+      "description": "Paid AI gift finder MCP & HTTP x402 server for social-profile clue analysis and live multi-shop gift curation.",
+      "version": "1.0.0"
+    }
+  ]
+}

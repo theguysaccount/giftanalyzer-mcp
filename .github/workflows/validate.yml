@@ -1,0 +1,25 @@
+name: Validate Manifests
+on: [push, pull_request]
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate JSON and SKILL.md manifests
+        run: |
+          python3 - <<'PY'
+          import json, pathlib
+          for p in [
+            "server.json", "glama.json", "plugin.json", "mcp.json", ".mcp.json",
+            ".claude-plugin/plugin.json", ".claude-plugin/marketplace.json",
+            ".cursor-plugin/plugin.json", ".cursor-plugin/marketplace.json",
+            ".codex-plugin/plugin.json",
+          ]:
+            data = json.loads(pathlib.Path(p).read_text())
+            assert isinstance(data, dict), p
+          sj = json.loads(pathlib.Path("server.json").read_text())
+          assert len(sj["title"]) <= 100 and len(sj["description"]) <= 100
+          skill = pathlib.Path("skills/giftanalyzer/SKILL.md").read_text()
+          assert skill.startswith("---\n") and "name: giftanalyzer" in skill
+          print("All GiftAnalyzer MCP manifests validated successfully.")
+          PY
