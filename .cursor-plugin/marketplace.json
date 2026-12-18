@@ -9,7 +9,7 @@
       "name": "giftanalyzer",
       "source": "./",
       "description": "Find gifts from public profiles or shopping briefs. Preview up to five listings free.",
-      "version": "1.1.0"
+      "version": "1.1.1"
     }
   ]
 }
