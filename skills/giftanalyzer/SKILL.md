@@ -1,32 +1,46 @@
 ---
 name: giftanalyzer
-description: Use GiftAnalyzer's paid remote MCP and HTTP x402 API (https://giftanalyzer.com/mcp) to check 2026 holiday shipping cutoffs, preview real shoppable gifts across eBay, Etsy, Open Library, and Amazon, analyze public social profiles via AI, curate budget-matched gift lists, and write personalized gift notes.
+description: Use GiftAnalyzer for public profile gift ideas, shopping briefs, free previews, gift notes and shipping deadlines.
 license: MIT
 compatibility: Works with any Streamable HTTP MCP client (Claude Code, Claude Desktop, OpenAI Codex, Cursor, Windsurf, Cline, Antigravity) or HTTP x402 Base Mainnet USDC client.
 metadata:
   author: GiftAnalyzer
-  version: "1.0.0"
+  version: "1.1.0"
   homepage: https://giftanalyzer.com/mcp-server
   repository: https://github.com/theguysaccount/giftanalyzer-mcp
 ---
 
-# GiftAnalyzer (Santa as a Service) — Paid MCP & HTTP x402 Skill
+# GiftAnalyzer MCP
 
-Use `https://giftanalyzer.com/mcp` to research thoughtful gifts from real social clues and pull real, in-stock listings from eBay, Etsy, Open Library, and country-matched Amazon search links.
+Use free previews first. Ask before creating checkout, using a paid credit or sending money. Never display a key or request private wallet credentials.
 
-## Free Tools (Zero Auth, $0)
-- `giftanalyzer_get_pricing` — Check connected shops, AI status, Stripe pass prices, and x402 Base Mainnet USDC rates.
-- `giftanalyzer_check_shipping_deadline` — Official 2026 holiday postal cutoffs for US, GB, CA, AU, DE, FR, IE, and NZ.
-- `giftanalyzer_browse_catalog` — Preview up to 10 live listings from eBay, Etsy, Open Library, and Amazon search links filtered by budget and exclusions.
-- `giftanalyzer_create_checkout` — Generate a 1-click Stripe Checkout URL and Base USDC quote (`holiday_pass` $9, `pro_monthly` $29/mo, `concierge_dossier` $49).
-- `giftanalyzer_verify_payment` — Verify a Stripe `cs_live_...` session or Base USDC `0x...` transfer to mint a signed `gfa_live_...` Bearer API key.
+Find gifts from public profiles or shopping briefs.
 
-## Paid AI Tools (Bearer API Key or HTTP x402 Base Mainnet USDC)
-- `giftanalyzer_analyze_profile` ($0.25 USDC or Pass) — Extract structured wishes, recurring interests, and owned-item exclusions from public links and notes.
-- `giftanalyzer_curate_gifts` ($0.50 USDC or Pass) — End-to-end profile analysis + live multi-shop search + strict budget/gender/deadline filtering + AI-curated shortlist with clue citations.
-- `giftanalyzer_write_gift_notes` ($0.15 USDC or Pass) — Generate 3 distinct, non-generic gift card notes in the requested tone and language.
+Connect to `https://giftanalyzer.com/mcp` and call `tools/list` for schemas. `giftanalyzer_browse_catalog` previews up to five listings free. Pricing and shipping deadlines are also free. Each paid call costs one pass credit or the USDC amount below.
 
-## Workflow
-1. If shopping near a holiday, call `giftanalyzer_check_shipping_deadline` first.
-2. Preview raw shop inventory for free via `giftanalyzer_browse_catalog`.
-3. For AI clue extraction and curated picks, authenticate with `Authorization: Bearer gfa_live_...` (via `giftanalyzer_create_checkout` + `giftanalyzer_verify_payment`) or settle per call on Base Mainnet USDC (`eip155:8453`) via `POST https://giftanalyzer.com/api/x402/curate`.
+| Operation | MCP tool | USDC per call |
+| --- | --- | ---: |
+| `analyze` | `giftanalyzer_analyze_profile` | 0.25 |
+| `curate` | `giftanalyzer_curate_gifts` | 0.50 |
+| `notes` | `giftanalyzer_write_gift_notes` | 0.15 |
+
+## Stripe passes
+
+Choose a pass at https://giftanalyzer.com/mcp-server or pass a `plan` to `giftanalyzer_create_checkout`. Review the price and renewal terms before paying.
+
+- `holiday_pass` costs $9 for 50 calls in 30 days.
+- `pro_monthly` renews at $29 for 300 calls per month.
+- `concierge_dossier` costs $49 for 150 calls in 90 days.
+
+Save the key and checkout ID shown on the return page. Use `Authorization: Bearer <key>` on paid MCP or HTTP requests. To restore access during your paid term, enter the checkout ID under [Already paid?](https://giftanalyzer.com/mcp-server#verify). Keep the key and checkout ID out of prompts and logs.
+
+## Direct USDC payments
+
+1. Request `GET https://giftanalyzer.com/api/x402/{operation}`. Automatic x402 settlement is unavailable. Use a personal wallet that supports `personal_sign` and sends USDC directly.
+2. One payment covers one call within 30 days. Verify the network, asset, recipient and price in `directTransfer`. Send the exact USDC amount on Base mainnet in one transfer. Network fees are separate.
+3. Replace `{tx_hash}` in `directTransfer.message` with the lowercase transaction hash. Sign only the resulting message with the sending wallet. Never share private keys or seed phrases.
+4. Send the brief and proof to the paid tool using `payment_tx_hash` and `payer_signature`, or POST the JSON brief described in [OpenAPI](https://giftanalyzer.com/openapi.json) to the same URL you used in step 1 with headers `X-Base-Tx-Hash: <transaction hash>` and `X-Payer-Signature: <wallet signature>`.
+
+If the server reports a pending payment, retry with the same proof. After a timeout, POST `operation`, `payment_tx_hash` and `payer_signature` as JSON to `/api/x402/verify`. Retry only when `usage.remaining` is 1. If `usage.remaining` is 0 or verification fails, contact hello@giftanalyzer.com with the transaction hash only. Never repeat a transfer to retry a call.
+
+The payment ledger records transaction references, products and usage counts but excludes gift briefs.

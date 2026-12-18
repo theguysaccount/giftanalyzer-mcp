@@ -2,11 +2,10 @@
 
 ## Reporting a Vulnerability
 
-Please report security issues affecting `giftanalyzer.com`, `https://giftanalyzer.com/mcp`, or the HTTP x402 payment endpoints to **hello@giftanalyzer.com**.
+Please report security issues affecting `giftanalyzer.com`, `https://giftanalyzer.com/mcp`, or the USDC payment endpoints to **hello@giftanalyzer.com**.
 
-## Security Guarantees
+## Payments and privacy
 
-- Payment card information never passes through the MCP server; card, Apple Pay, and Link checkouts run strictly on Stripe Checkout (`checkout.stripe.com`).
-- HTTP x402 payments settle directly to the published Base Mainnet treasury address (`0x9f4BD49640637AB7e7c157B0C6435620f1a75E7B`) via EIP-3009 facilitator settlement or on-chain ERC-20 `Transfer` receipt verification — zero private custody keys live on the server.
-- GiftAnalyzer never bypasses logins or scrapes private social accounts; only public page previews and user-supplied descriptions/screenshots are processed.
-- Bearer API keys (`gfa_live_...`) are HMAC-SHA256 signed server-side and verified with constant-time comparison (`timingSafeEqual`).
+Stripe hosts card checkout. Keep checkout IDs, keys and signatures private. A direct USDC receipt requires a signature from the sending wallet. Each payment covers one call within 30 days. Automatic x402 settlement is unavailable.
+
+The payment ledger records transaction references, products and usage counts but excludes gift briefs.

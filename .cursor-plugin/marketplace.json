@@ -8,8 +8,8 @@
     {
       "name": "giftanalyzer",
       "source": "./",
-      "description": "Paid AI gift finder MCP & HTTP x402 server for social-profile clue analysis and live multi-shop gift curation.",
-      "version": "1.0.0"
+      "description": "Find gifts from public profiles or shopping briefs. Preview up to five listings free.",
+      "version": "1.1.0"
     }
   ]
 }

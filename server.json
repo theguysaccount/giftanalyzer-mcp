@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.giftanalyzer/giftanalyzer",
   "title": "GiftAnalyzer (Santa as a Service) — AI Gift Finder MCP",
-  "description": "Paid AI gift finder MCP: analyzes social profiles & curates real Amazon, Etsy & eBay gifts (+x402).",
-  "version": "1.0.0",
+  "description": "Find gifts from public profiles or shopping briefs. Preview up to five listings free.",
+  "version": "1.1.0",
   "websiteUrl": "https://giftanalyzer.com",
   "repository": {
     "url": "https://github.com/theguysaccount/giftanalyzer-mcp",
@@ -13,7 +13,9 @@
     {
       "src": "https://giftanalyzer.com/icons/icon-512.png",
       "mimeType": "image/png",
-      "sizes": ["512x512"]
+      "sizes": [
+        "512x512"
+      ]
     },
     {
       "src": "https://giftanalyzer.com/icons/favicon.svg",
@@ -27,13 +29,19 @@
       "headers": [
         {
           "name": "Authorization",
-          "description": "Optional for free catalog/deadline/checkout tools. Required (`Bearer gfa_live_...`, unlocked via Stripe Checkout starting at $9) or use HTTP x402 Base Mainnet USDC ($0.15-$0.50/call) for paid AI profile analysis, gift curation, and gift notes.",
+          "description": "Optional for free tools. Use Bearer followed by the pass key for paid calls.",
           "isRequired": false,
           "isSecret": true
         },
         {
-          "name": "X-PAYMENT",
-          "description": "Optional HTTP x402 Base Mainnet USDC payment header for autonomous pay-per-call settlement.",
+          "name": "X-Base-Tx-Hash",
+          "description": "Direct USDC transfer hash for one paid call on Base. Requires X-Payer-Signature.",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "X-Payer-Signature",
+          "description": "Sending wallet signature over the receipt message for this operation.",
           "isRequired": false,
           "isSecret": true
         }

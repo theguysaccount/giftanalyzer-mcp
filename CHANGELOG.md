@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.1.0 — 2026-12-18
+
+- Each paid call uses one pass credit or one wallet-signed Base receipt. Rechecking a paid pass restores its remaining balance.
+- Preview up to five shop listings free. AI matching requires payment. Automatic x402 settlement is unavailable.
+
 ## v1.0.0 — 2026-12-17
 - Launched remote Streamable HTTP MCP server at `https://giftanalyzer.com/mcp` (MCP `2025-06-18` / `2025-03-26`) with 8 tools, 2 resources, and 2 prompts.
 - Added paid AI gift intelligence tools gated by dual payment rails:

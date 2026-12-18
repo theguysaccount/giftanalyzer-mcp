@@ -1,50 +1,43 @@
-# GiftAnalyzer MCP Server (Paid AI Gift Finder + HTTP x402)
+# GiftAnalyzer MCP
 
 [![Listed on MCPMails Open Directory](https://mcpmails.com/directory/badge/giftanalyzer.svg)](https://mcpmails.com/directory/giftanalyzer)
 
-Remote **Streamable HTTP MCP** and **HTTP x402 (Base Mainnet USDC)** server for [GiftAnalyzer.com](https://giftanalyzer.com/) (*Santa as a Service*).
+Find gifts from public profiles or shopping briefs.
 
-Give **Claude Code, Claude Desktop, OpenAI Codex, Cursor, Windsurf, Cline, Antigravity**, or any autonomous AI agent live social-profile gift research and real multi-shop gift curation across **eBay, Etsy, Open Library, and Amazon** — filtered by strict budget, currency, exclusions, and 2026 shipping deadlines.
+Connect to `https://giftanalyzer.com/mcp` and call `tools/list` for schemas. `giftanalyzer_browse_catalog` previews up to five listings free. Pricing and shipping deadlines are also free. Each paid call costs one pass credit or the USDC amount below.
 
-- **Remote MCP Endpoint:** `https://giftanalyzer.com/mcp`
-- **Pricing & Self-Serve Checkout:** [https://giftanalyzer.com/mcp-server](https://giftanalyzer.com/mcp-server)
-- **Web App (Free):** [https://giftanalyzer.com/](https://giftanalyzer.com/)
-- **x402 Discovery (`eip155:8453` Base USDC):** `https://giftanalyzer.com/.well-known/x402.json`
-- **Official MCP Registry Name:** `com.giftanalyzer/giftanalyzer`
+| Operation | MCP tool | USDC per call |
+| --- | --- | ---: |
+| `analyze` | `giftanalyzer_analyze_profile` | 0.25 |
+| `curate` | `giftanalyzer_curate_gifts` | 0.50 |
+| `notes` | `giftanalyzer_write_gift_notes` | 0.15 |
 
-## Tools (8 Total: 5 Free + 3 Paid AI)
+## Stripe passes
 
-| Tool | Auth / Pricing | Description |
-| --- | --- | --- |
-| `giftanalyzer_get_pricing` | Free ($0) | Live plans, x402 USDC rates, AI model readiness, and connected shops |
-| `giftanalyzer_browse_catalog` | Free ($0) | Preview up to 10 live listings from eBay, Etsy, Open Library + Amazon links |
-| `giftanalyzer_check_shipping_deadline` | Free ($0) | Official 2026 holiday postal cutoffs (US, GB, CA, AU, DE, FR, IE, NZ) |
-| `giftanalyzer_create_checkout` | Free ($0) | Generate a live 1-click Stripe Checkout URL + Base USDC invoice |
-| `giftanalyzer_verify_payment` | Free ($0) | Verify Stripe `cs_live_...` or Base USDC `txHash` and mint a Bearer key |
-| `giftanalyzer_analyze_profile` | **$0.25 USDC** or Pass | Gemini AI clue extraction from public Instagram, Pinterest, LinkedIn, X, TikTok & notes |
-| `giftanalyzer_curate_gifts` | **$0.50 USDC** or Pass | End-to-end AI clue extraction + live multi-shop search & curated gift shortlist |
-| `giftanalyzer_write_gift_notes` | **$0.15 USDC** or Pass | Generate 3 distinct, non-generic personalized gift card notes |
+Choose a pass at https://giftanalyzer.com/mcp-server or pass a `plan` to `giftanalyzer_create_checkout`. Review the price and renewal terms before paying.
 
-## Dual Payment Rails
+- `holiday_pass` costs $9 for 50 calls in 30 days.
+- `pro_monthly` renews at $29 for 300 calls per month.
+- `concierge_dossier` costs $49 for 150 calls in 90 days.
 
-1. **Stripe Checkout Passes (Instant Bearer API Key `gfa_live_...`):**
-   - **Holiday Pass — $9 one-time** (50 paid AI calls, 30 days)
-   - **Pro Agent Key — $29/month** (300 paid AI calls/mo, cancel anytime)
-   - **Concierge Gift Dossier — $49 one-time** (150 paid AI calls, 90 days + VIP sourcing)
-2. **HTTP x402 Pay-Per-Call (Base Mainnet USDC, zero signup):**
-   - `POST https://giftanalyzer.com/api/x402/curate` — `$0.50 USDC`
-   - `POST https://giftanalyzer.com/api/x402/analyze` — `$0.25 USDC`
-   - `POST https://giftanalyzer.com/api/x402/notes` — `$0.15 USDC`
-   - Network: `eip155:8453` (Base Mainnet) · Asset: `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913` (USDC) · PayTo: `0x9f4BD49640637AB7e7c157B0C6435620f1a75E7B`
+Save the key and checkout ID shown on the return page. Use `Authorization: Bearer <key>` on paid MCP or HTTP requests. To restore access during your paid term, enter the checkout ID under [Already paid?](https://giftanalyzer.com/mcp-server#verify). Keep the key and checkout ID out of prompts and logs.
+
+## Direct USDC payments
+
+1. Request `GET https://giftanalyzer.com/api/x402/{operation}`. Automatic x402 settlement is unavailable. Use a personal wallet that supports `personal_sign` and sends USDC directly.
+2. One payment covers one call within 30 days. Verify the network, asset, recipient and price in `directTransfer`. Send the exact USDC amount on Base mainnet in one transfer. Network fees are separate.
+3. Replace `{tx_hash}` in `directTransfer.message` with the lowercase transaction hash. Sign only the resulting message with the sending wallet. Never share private keys or seed phrases.
+4. Send the brief and proof to the paid tool using `payment_tx_hash` and `payer_signature`, or POST the JSON brief described in [OpenAPI](https://giftanalyzer.com/openapi.json) to the same URL you used in step 1 with headers `X-Base-Tx-Hash: <transaction hash>` and `X-Payer-Signature: <wallet signature>`.
+
+If the server reports a pending payment, retry with the same proof. After a timeout, POST `operation`, `payment_tx_hash` and `payer_signature` as JSON to `/api/x402/verify`. Retry only when `usage.remaining` is 1. If `usage.remaining` is 0 or verification fails, contact hello@giftanalyzer.com with the transaction hash only. Never repeat a transfer to retry a call.
+
+The payment ledger records transaction references, products and usage counts but excludes gift briefs.
 
 ## Quick Install
 
 ### Claude Code
 ```bash
 claude mcp add --transport http giftanalyzer https://giftanalyzer.com/mcp
-# Or with your paid Bearer key:
-claude mcp add --transport http giftanalyzer https://giftanalyzer.com/mcp \
-  --header "Authorization: Bearer YOUR_GFA_API_KEY"
 ```
 
 ### Claude Desktop / Cursor / Windsurf / Cline / Roo Code / Antigravity
@@ -52,10 +45,7 @@ claude mcp add --transport http giftanalyzer https://giftanalyzer.com/mcp \
 {
   "mcpServers": {
     "giftanalyzer": {
-      "url": "https://giftanalyzer.com/mcp",
-      "headers": {
-        "Authorization": "Bearer YOUR_GFA_API_KEY"
-      }
+      "url": "https://giftanalyzer.com/mcp"
     }
   }
 }

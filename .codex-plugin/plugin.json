@@ -1,7 +1,7 @@
 {
   "name": "giftanalyzer",
-  "version": "1.0.0",
-  "description": "Paid AI gift finder MCP & HTTP x402 server: analyzes public social profiles and curates real shoppable gifts from eBay, Etsy, Amazon, and Open Library.",
+  "version": "1.1.0",
+  "description": "Find gifts from public profiles or shopping briefs. Preview up to five listings free.",
   "author": {
     "name": "GiftAnalyzer",
     "url": "https://giftanalyzer.com"
@@ -9,16 +9,25 @@
   "homepage": "https://giftanalyzer.com/mcp-server",
   "repository": "https://github.com/theguysaccount/giftanalyzer-mcp",
   "license": "MIT",
-  "keywords": ["gift-finder", "shopping", "christmas", "x402", "stripe", "mcp"],
+  "keywords": [
+    "gift-finder",
+    "shopping",
+    "christmas",
+    "stripe",
+    "mcp"
+  ],
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "GiftAnalyzer",
-    "shortDescription": "Paid AI social-profile gift finder & live multi-shop curator over MCP + x402",
-    "longDescription": "Connect Codex to GiftAnalyzer (https://giftanalyzer.com/mcp) to check 2026 postal cutoffs, browse live eBay/Etsy/Open Library gift previews free, and run paid AI profile analysis ($0.25), full multi-shop gift curation ($0.50), and custom gift notes ($0.15) via HTTP x402 Base Mainnet USDC or Stripe Checkout passes ($9+).",
+    "shortDescription": "Find gifts from public profiles or shopping briefs. Preview up to five listings free.",
+    "longDescription": "Find gifts from public profiles or shopping briefs. Preview up to five listings free.",
     "developerName": "GiftAnalyzer",
     "category": "Shopping & Commerce",
-    "capabilities": ["Interactive", "Write"],
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
     "websiteURL": "https://giftanalyzer.com/mcp-server",
     "supportURL": "https://giftanalyzer.com/mcp-server",
     "privacyPolicyURL": "https://giftanalyzer.com/privacy",
