@@ -14,11 +14,13 @@ Connect to `https://giftanalyzer.com/mcp` and call `tools/list` for schemas. `gi
 
 ## Stripe passes
 
-Choose a pass at https://giftanalyzer.com/mcp-server or pass a `plan` to `giftanalyzer_create_checkout`. Review the price and renewal terms before paying.
+Choose a pass at https://giftanalyzer.com/mcp-server (1-click zero-login Stripe Checkout with Apple Pay, Link, or card) or pass a `plan` to `giftanalyzer_create_checkout`. Review the price and renewal terms before paying.
 
-- `holiday_pass` costs $9 for 50 calls in 30 days.
-- `pro_monthly` renews at $29 for 300 calls per month.
-- `concierge_dossier` costs $49 for 150 calls in 90 days.
+- `holiday_pass` costs $9 one-time for 50 calls in 30 days (zero auto-renewal).
+- `pro_monthly` renews at $29 for 300 calls per month (cancel anytime).
+- `concierge_dossier` costs $49 one-time for 150 calls in 90 days plus VIP sourcing.
+
+Prefer a visual web shortlist first? Open [giftanalyzer.com](https://giftanalyzer.com/) for an instant zero-signup sample demo and 1-click shareable Gift Shortlist links.
 
 Save the key and checkout ID shown on the return page. Use `Authorization: Bearer <key>` on paid MCP or HTTP requests. To restore access during your paid term, enter the checkout ID under [Already paid?](https://giftanalyzer.com/mcp-server#verify). Keep the key and checkout ID out of prompts and logs.
 

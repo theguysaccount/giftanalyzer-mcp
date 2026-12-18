@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "giftanalyzer",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Find gifts from public profiles or shopping briefs. Preview up to five listings free.",
   "author": {
     "name": "GiftAnalyzer",

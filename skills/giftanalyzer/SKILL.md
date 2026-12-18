@@ -5,7 +5,7 @@ license: MIT
 compatibility: Works with any Streamable HTTP MCP client (Claude Code, Claude Desktop, OpenAI Codex, Cursor, Windsurf, Cline, Antigravity) or HTTP x402 Base Mainnet USDC client.
 metadata:
   author: GiftAnalyzer
-  version: "1.1.0"
+  version: "1.1.1"
   homepage: https://giftanalyzer.com/mcp-server
   repository: https://github.com/theguysaccount/giftanalyzer-mcp
 ---

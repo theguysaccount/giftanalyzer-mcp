@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.1.1 — 2026-12-18
+
+- Fixed `giftanalyzer_check_shipping_deadline` ISO date comparison (`YYYY-MM-DD`) so 2026 USPS/Royal Mail/Canada Post/AusPost cutoffs accurately flag passed standard shipping dates and recommend express shipping or Digital Unwrap Cards.
+- Upgraded zero-login Stripe Checkout passes (`holiday_pass`, `pro_monthly`, `concierge_dossier`) with Apple Pay / Link support, guest `customer_creation`, and explicit Checkout trust terms (`custom_text`).
+- Launched instant zero-signup web demos and shareable Gift Shortlist links (`/shortlist?list=...`) on `https://giftanalyzer.com`.
+
 ## v1.1.0 — 2026-12-18
 
 - Each paid call uses one pass credit or one wallet-signed Base receipt. Rechecking a paid pass restores its remaining balance.
