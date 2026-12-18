@@ -1,5 +1,7 @@
 # GiftAnalyzer MCP
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-theguysaccount-giftanalyzer-mcp-a8c6fb66/badge.svg)](https://www.tensorblock.co/mcp/servers/github-theguysaccount-giftanalyzer-mcp-a8c6fb66)
+
 [![Listed on MCPMails Open Directory](https://mcpmails.com/directory/badge/giftanalyzer.svg)](https://mcpmails.com/directory/giftanalyzer)
 
 Find gifts from public profiles or shopping briefs.
