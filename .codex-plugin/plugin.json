@@ -13,7 +13,6 @@
     "gift-finder",
     "shopping",
     "christmas",
-    "stripe",
     "mcp"
   ],
   "skills": "./skills/",
@@ -33,8 +32,7 @@
     "privacyPolicyURL": "https://giftanalyzer.com/privacy",
     "defaultPrompt": [
       "Check 2026 Christmas shipping cutoffs for the US and find real handmade gift ideas under $50.",
-      "Analyze these hobbies and curate real shoppable Christmas gifts under $75 via GiftAnalyzer MCP.",
-      "Create a GiftAnalyzer Holiday Pass checkout link to unlock 50 paid AI gift curations."
+      "Preview real shoppable Christmas gifts under $75 via GiftAnalyzer MCP."
     ],
     "composerIcon": "./assets/icon.png",
     "logo": "./assets/icon.png",
